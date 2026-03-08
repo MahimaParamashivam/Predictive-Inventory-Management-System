@@ -5,9 +5,8 @@ import matplotlib.pyplot as plt
 inventory = pd.read_csv("inventory_data.csv")
 sales = pd.read_csv("sales_data.csv")
 
-# -----------------------------
 # Calculate total sales
-# -----------------------------
+
 total_sales = sales.drop(columns=["Day"]).sum()
 
 sales_summary = pd.DataFrame({
@@ -18,9 +17,9 @@ sales_summary = pd.DataFrame({
 # Top 10 products
 top_products = sales_summary.sort_values(by="Total Sales", ascending=False).head(10)
 
-# -----------------------------
+
 # GRAPH 1: Top Selling Products
-# -----------------------------
+
 plt.figure(figsize=(10,6))
 
 plt.bar(top_products["Product"], top_products["Total Sales"])
@@ -35,9 +34,9 @@ plt.show()
 
 input("Press ENTER for next graph...")
 
-# -----------------------------
+
 # GRAPH 2: Sales Distribution
-# -----------------------------
+
 plt.figure(figsize=(8,8))
 
 plt.pie(
@@ -52,9 +51,9 @@ plt.show()
 
 input("Press ENTER for next graph...")
 
-# -----------------------------
+
 # GRAPH 3: Daily Sales Trend
-# -----------------------------
+
 daily_sales = sales.drop(columns=["Day"]).sum(axis=1)
 
 plt.figure(figsize=(10,6))
@@ -69,9 +68,8 @@ plt.show()
 
 input("Press ENTER for next graph...")
 
-# -----------------------------
 # GRAPH 4: Inventory vs Sales
-# -----------------------------
+
 comparison = pd.merge(
     inventory[["Product","Initial Inventory"]],
     sales_summary,
@@ -91,9 +89,9 @@ plt.legend()
 
 plt.show()
 
-# -----------------------------
+
 # FEATURE 1: LOW STOCK ALERT
-# -----------------------------
+
 
 print("\n⚠ LOW STOCK ALERT SYSTEM\n")
 
@@ -104,9 +102,9 @@ for index, row in comparison.iterrows():
     if remaining < 20:
         print(f"ALERT: {row['Product']} stock is LOW (Remaining: {remaining})")
 
-# -----------------------------
+
 # FEATURE 2: DEMAND PREDICTION
-# -----------------------------
+
 
 avg_daily_sales = daily_sales.mean()
 
@@ -130,3 +128,4 @@ plt.ylabel("Units Sold")
 plt.legend()
 
 plt.show()
+
